@@ -10,6 +10,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
     <title>Grand Luxury Tree · 淡蓝圣诞夜</title>
     
     <!-- 引入 FontAwesome 图标库 (让图标更美观) -->
@@ -1571,6 +1572,44 @@ Merry Christmas
     files.forEach(f => window.__addPhotoFile && window.__addPhotoFile(f));
     if (files.length) { try { Music.start(); } catch (err) {} }
   });
+})();
+</script>
+<script>
+/* 访问口令门：只有 share-data.js 里配置了 gate 才生效（发布版可开启） */
+(function () {
+  var KEY = 'aww_gate_ok';
+  var d = window.__SHARED;
+  if (!d || !d.gate) return;
+  try { if (sessionStorage.getItem(KEY) === d.gate) return; } catch (e) {}
+  var wrap = document.createElement('div');
+  wrap.style.cssText = 'position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;' +
+    'background:radial-gradient(circle at 50% 40%,#0e3348,#08202f 55%,#04121d);font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;';
+  wrap.innerHTML =
+    '<div style="text-align:center;color:#cfe9f7;letter-spacing:1px;">' +
+    '<div style="font-size:13px;letter-spacing:6px;color:#8fb6cc;margin-bottom:18px;">A WINTER WISH</div>' +
+    '<div style="font-size:15px;margin-bottom:22px;">这是一棵私人的圣诞树，请输入口令</div>' +
+    '<input id="gate-input" type="password" autocomplete="off" style="width:220px;padding:10px 14px;background:rgba(255,255,255,.06);' +
+    'border:1px solid rgba(191,230,255,.35);border-radius:8px;color:#eaf6ff;font-size:14px;letter-spacing:2px;text-align:center;outline:none;">' +
+    '<button id="gate-btn" style="margin-left:10px;padding:10px 18px;background:rgba(89,184,224,.22);border:1px solid rgba(191,230,255,.5);' +
+    'border-radius:8px;color:#dff2ff;font-size:14px;cursor:pointer;">进入</button>' +
+    '<div id="gate-msg" style="height:18px;margin-top:14px;font-size:12px;color:#e08a8a;"></div>' +
+    '</div>';
+  document.body.appendChild(wrap);
+  var input = document.getElementById('gate-input');
+  var msg = document.getElementById('gate-msg');
+  setTimeout(function () { input.focus(); }, 300);
+  function submit() {
+    if (input.value === d.gate) {
+      try { sessionStorage.setItem(KEY, d.gate); } catch (e) {}
+      wrap.remove();
+    } else {
+      msg.textContent = '口令不对，再想想';
+      input.value = '';
+      input.focus();
+    }
+  }
+  document.getElementById('gate-btn').addEventListener('click', submit);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') submit(); });
 })();
 </script>
 </body>
